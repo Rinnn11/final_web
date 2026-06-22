@@ -12,7 +12,7 @@ import {
 import axios from "axios";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-// import { TampilPesan } from "./services";
+import { TampilPesan } from "./services";
 
 const PenggunaCreate = () => {
   const [nama, setNama] = useState("");
@@ -22,7 +22,7 @@ const PenggunaCreate = () => {
 
   const handleTambah = async () => {
     const url = "http://localhost/api/insertkaryawan.php";
-    const body = {namaKaryawan:nama , jabatanKaryawan:jabatan , posisiKaryawan:posisi};
+    const body = {nama_karyawan:nama , jabatan_karyawan:jabatan , posisi_karyawan:posisi};
 
     try {
       const response = await axios.post(url, body);

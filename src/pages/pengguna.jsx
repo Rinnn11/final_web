@@ -34,7 +34,7 @@ const Pengguna = () => {
 
   const handleHapus = async (id) => {
     const url = "http://localhost/api/deletekaryawan.php";
-    const body = { id: id };
+    const body = { id_karyawan: id };
 
     try {
       const response = await axios.post(url, body);

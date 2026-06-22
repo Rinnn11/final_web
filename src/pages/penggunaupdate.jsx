@@ -12,7 +12,7 @@ import {
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-// import { TampilPesan } from "./services";
+import { TampilPesan } from "./services";
 
 const PenggunaUpdate = () => {
   const [nama, setNama] = useState("");
@@ -28,9 +28,9 @@ const PenggunaUpdate = () => {
      
     try{
         const response = await axios.get(url);
-        setNama(response.data["DATA"][0]["nama"]);
-        setJabatan(response.data["DATA"][0]["jabatan"]);
-        setPosisi(response.data["DATA"][0]["posisi"]);
+        setNama(response.data["DATA"][0]["namaKaryawan"]);
+        setJabatan(response.data["DATA"][0]["jabatanKaryawan"]);
+        setPosisi(response.data["DATA"][0]["posisiKaryawan"]);
     }catch (error) {
         console.log(error);
         }
@@ -75,7 +75,7 @@ const PenggunaUpdate = () => {
           </CardHeader>
           <CardBody gapY="10px">
             <Input onChange={(e) => {setNama(e.target.value)}} placeholder="Nama" type="text" value={nama} />
-            <Input onChange={(e) => {setJabatan(e.target.value)}} placeholder="Jabatan" type="password" value={jabatan} />
+            <Input onChange={(e) => {setJabatan(e.target.value)}} placeholder="Jabatan" type="text" value={jabatan} />
             <Input onChange={(e) => {setPosisi(e.target.value)}} placeholder="Posisi" type="text" value={posisi} />
             <Button onClick={()=>{handleUpdate()}} backgroundColor="teal" color="white" borderRadius="10px">
               <Text>Update Pengguna</Text>
